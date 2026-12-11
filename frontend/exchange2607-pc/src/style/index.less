@@ -1,0 +1,646 @@
+@import './variables.less';
+@import './font-family.less';
+@import './reset.less';
+@import './layout.less';
+
+// ============================================================
+//  Carbon Monochrome Luxe — Professional Exchange Theme
+//  暗色：近黑多层底 + 极细描边 + 古董金点缀 + 多级阴影
+//  亮色：浅灰底 + 白表面 + 深金 + 柔和阴影
+// ============================================================
+
+:root,
+.theme-dark {
+  // ── 多级表面色（由深到浅，营造层次感）──
+  --pc-bg: #08080a;
+  --pc-bg-2: #0c0c0f;
+  --pc-surface: #0e0e12;
+  --pc-surface-2: #141418;
+  --pc-surface-3: #1a1a1f;
+  --pc-surface-4: #202028;
+  --pc-surface-hover: #1e1e24;
+
+  // ── 边框（多级）──
+  --pc-border: rgba(255, 255, 255, 0.06);
+  --pc-border-light: rgba(255, 255, 255, 0.04);
+  --pc-border-strong: rgba(255, 255, 255, 0.1);
+  --pc-border-gold: rgba(201, 180, 138, 0.25);
+
+  // ── 文字色阶 ──
+  --pc-text: #f5f3f0;
+  --pc-text-secondary: #c4c0ba;
+  --pc-text-muted: #8e8a84;
+  --pc-text-dim: #5a5a62;
+  --pc-text-bright: #ffffff;
+
+  // ── 古董金色系 ──
+  --pc-gold: #c9b48a;
+  --pc-gold-rgb: 201, 180, 138;
+  --pc-gold-light: #e5d9c0;
+  --pc-gold-deep: #a89372;
+  --pc-gold-soft: rgba(201, 180, 138, 0.08);
+  --pc-gold-hover: rgba(201, 180, 138, 0.15);
+
+  // ── 涨跌色 ──
+  --pc-up: #2ebd85;
+  --pc-up-rgb: 46, 189, 133;
+  --pc-up-soft: rgba(46, 189, 133, 0.1);
+  --pc-down: #e84a4a;
+  --pc-down-rgb: 232, 74, 74;
+  --pc-down-soft: rgba(232, 74, 74, 0.1);
+
+  // ── 功能色 ──
+  --pc-warning: #f0a020;
+  --pc-info: #4a9eff;
+  --pc-danger: #e84a4a;
+
+  // ── 阴影系统（暗色用低透明度白叠加）──
+  --pc-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --pc-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --pc-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --pc-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --pc-shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.4);
+  --pc-shadow-gold: 0 4px 24px rgba(var(--pc-gold-rgb), 0.12);
+  --pc-shadow-up: 0 2px 12px rgba(var(--pc-up-rgb), 0.15);
+  --pc-shadow-down: 0 2px 12px rgba(var(--pc-down-rgb), 0.15);
+
+  // ── 渐变 ──
+  --pc-gradient-hero: linear-gradient(135deg, #141418 0%, #0a0a0c 100%);
+  --pc-gradient-gold: linear-gradient(135deg, rgba(201,180,138,0.12), rgba(201,180,138,0.03));
+  --pc-gradient-up: linear-gradient(135deg, rgba(46,189,133,0.12), rgba(46,189,133,0.02));
+  --pc-gradient-down: linear-gradient(135deg, rgba(232,74,74,0.12), rgba(232,74,74,0.02));
+  --pc-gradient-surface: linear-gradient(180deg, var(--pc-surface-2) 0%, var(--pc-surface) 100%);
+}
+
+.theme-light {
+  // ── 多级表面色 ──
+  --pc-bg: #f0f1f4;
+  --pc-bg-2: #f5f6f9;
+  --pc-surface: #ffffff;
+  --pc-surface-2: #ffffff;
+  --pc-surface-3: #f2f3f6;
+  --pc-surface-4: #e8eaef;
+  --pc-surface-hover: #f5f6f9;
+
+  // ── 边框 ──
+  --pc-border: rgba(0, 0, 0, 0.07);
+  --pc-border-light: rgba(0, 0, 0, 0.04);
+  --pc-border-strong: rgba(0, 0, 0, 0.12);
+  --pc-border-gold: rgba(168, 137, 79, 0.2);
+
+  // ── 文字色阶 ──
+  --pc-text: #1a1a1e;
+  --pc-text-secondary: #4a4a52;
+  --pc-text-muted: #7a7a84;
+  --pc-text-dim: #a0a0aa;
+  --pc-text-bright: #000000;
+
+  // ── 古董金色系 ──
+  --pc-gold: #a8894f;
+  --pc-gold-rgb: 168, 137, 79;
+  --pc-gold-light: #8a6f3d;
+  --pc-gold-deep: #6e572f;
+  --pc-gold-soft: rgba(168, 137, 79, 0.06);
+  --pc-gold-hover: rgba(168, 137, 79, 0.12);
+
+  // ── 涨跌色 ──
+  --pc-up: #1ba75e;
+  --pc-up-rgb: 27, 167, 94;
+  --pc-up-soft: rgba(27, 167, 94, 0.08);
+  --pc-down: #d63e3e;
+  --pc-down-rgb: 214, 62, 62;
+  --pc-down-soft: rgba(214, 62, 62, 0.08);
+
+  // ── 功能色 ──
+  --pc-warning: #c47e0a;
+  --pc-info: #2484e6;
+  --pc-danger: #d63e3e;
+
+  // ── 阴影系统（亮色用低透明度黑叠加）──
+  --pc-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --pc-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --pc-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --pc-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --pc-shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.12);
+  --pc-shadow-gold: 0 4px 24px rgba(var(--pc-gold-rgb), 0.08);
+  --pc-shadow-up: 0 2px 12px rgba(var(--pc-up-rgb), 0.1);
+  --pc-shadow-down: 0 2px 12px rgba(var(--pc-down-rgb), 0.1);
+
+  // ── 渐变 ──
+  --pc-gradient-hero: linear-gradient(135deg, #ffffff 0%, #f5f6f8 100%);
+  --pc-gradient-gold: linear-gradient(135deg, rgba(168,137,79,0.08), rgba(168,137,79,0.02));
+  --pc-gradient-up: linear-gradient(135deg, rgba(27,167,94,0.08), rgba(27,167,94,0.02));
+  --pc-gradient-down: linear-gradient(135deg, rgba(214,62,62,0.08), rgba(214,62,62,0.02));
+  --pc-gradient-surface: linear-gradient(180deg, var(--pc-surface-2) 0%, var(--pc-surface) 100%);
+}
+
+/* ============================================================
+   TDesign 品牌色（金色）
+   TDesign 内置品牌变量定义在 :root[theme-mode="light"|"dark"]，
+   优先级高于 .theme-light / .theme-dark，若不提升会回退成默认蓝色
+   （表现为 t-tabs 选中下划线、t-switch 开启态等变蓝）
+   ============================================================ */
+html.theme-dark[theme-mode="dark"] {
+  --td-brand-color: #c9b48a;
+  --td-brand-color-1: #2a2318;
+  --td-brand-color-2: #3d3220;
+  --td-brand-color-3: #57472c;
+  --td-brand-color-4: #756039;
+  --td-brand-color-5: #9a7f4c;
+  --td-brand-color-6: #c9b48a;
+  --td-brand-color-7: #d6c39a;
+  --td-brand-color-8: #e5d9c0;
+  --td-brand-color-9: #f0e8d6;
+  --td-brand-color-10: #f8f4ea;
+}
+
+html.theme-light[theme-mode="light"] {
+  --td-brand-color: #a8894f;
+  --td-brand-color-1: #f7f3ea;
+  --td-brand-color-2: #efe6d4;
+  --td-brand-color-3: #dfcfaf;
+  --td-brand-color-4: #cdb488;
+  --td-brand-color-5: #b99b68;
+  --td-brand-color-6: #a8894f;
+  --td-brand-color-7: #8f713e;
+  --td-brand-color-8: #755b31;
+  --td-brand-color-9: #5d4725;
+  --td-brand-color-10: #46351b;
+}
+
+/* ============================================================
+   全局尺寸令牌（不随明暗主题变化）
+   ============================================================ */
+:root {
+  // ── 容器 ──
+  --pc-container-width: 1480px;
+  --pc-container-wide: 1600px;
+  // 记录/明细类页面统一宽度（比主页面窄，表格更聚焦）
+  --pc-container-record: 1280px;
+  --pc-header-height: 60px;
+  --pc-footer-height: auto;
+  --pc-page-gap: 28px;
+  --pc-page-gap-sm: 20px;
+
+  // ── 字号阶梯（拉开层次）──
+  --pc-font-xs: 11px;
+  --pc-font-sm: 12px;
+  --pc-font-base: 13px;
+  --pc-font-md: 14px;
+  --pc-font-lg: 16px;
+  --pc-font-xl: 20px;
+  --pc-font-2xl: 26px;
+  --pc-font-3xl: 32px;
+  --pc-font-4xl: 40px;
+
+  // ── 圆角 ──
+  --pc-radius-xs: 4px;
+  --pc-radius-sm: 6px;
+  --pc-radius-md: 8px;
+  --pc-radius-lg: 12px;
+  --pc-radius-xl: 16px;
+  --pc-radius-full: 999px;
+
+  // ── 间距阶梯 ──
+  --pc-space-xxs: 4px;
+  --pc-space-xs: 8px;
+  --pc-space-sm: 12px;
+  --pc-space-md: 16px;
+  --pc-space-lg: 24px;
+  --pc-space-xl: 32px;
+  --pc-space-2xl: 48px;
+
+  // ── 动画 ──
+  --pc-transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --pc-transition-fast: 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+  --pc-transition-slow: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+
+  // ── z-index 层级管理 ──
+  --pc-z-header: 100;
+  --pc-z-dropdown: 200;
+  --pc-z-drawer: 300;
+  --pc-z-modal: 400;
+  --pc-z-toast: 500;
+  --pc-z-tooltip: 600;
+}
+
+/* ============================================================
+   通用组件类（供各页复用）
+   ============================================================ */
+
+// 页面容器
+.pc-page {
+  max-width: var(--pc-container-width);
+  margin: 0 auto;
+}
+.pc-page-wide {
+  max-width: var(--pc-container-wide);
+  margin: 0 auto;
+}
+.pc-page-full {
+  width: 100%;
+}
+// 业务页统一壳：统一宽度 + 顶部/底部呼吸感（避免页头贴住 header）
+.pc-page-shell {
+  max-width: var(--pc-container-record);
+  margin: 0 auto;
+  padding: 32px var(--pc-space-lg) 56px;
+}
+// 页头信息 chip
+.pc-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--pc-border-gold);
+  border-radius: var(--pc-radius-full);
+  background: var(--pc-gold-soft);
+  color: var(--pc-gold);
+  font-size: var(--pc-font-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+// 记录/明细页容器：统一宽度 + 统一内边距（页头不再贴住 header）
+.pc-record-page {
+  max-width: var(--pc-container-width);
+  margin: 0 auto;
+  padding: var(--pc-page-gap) var(--pc-space-lg);
+}
+
+// 页面头
+.pc-page-head {
+  margin-bottom: var(--pc-space-lg);
+}
+.pc-page-head h2 {
+  margin: 0;
+  font-size: var(--pc-font-xl);
+  font-weight: 600;
+  color: var(--pc-text-bright);
+  letter-spacing: -0.01em;
+}
+.pc-page-head__desc {
+  margin-top: 6px;
+  font-size: var(--pc-font-md);
+  color: var(--pc-text-muted);
+}
+
+// 卡片系统（多级）
+.pc-card {
+  padding: var(--pc-space-lg);
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-lg);
+  transition: border-color var(--pc-transition), box-shadow var(--pc-transition);
+}
+.pc-card-hover:hover {
+  border-color: var(--pc-border-gold);
+  box-shadow: var(--pc-shadow-md);
+}
+.pc-card-flat {
+  padding: var(--pc-space-md);
+  background: var(--pc-surface-2);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-md);
+}
+.pc-card-elevated {
+  padding: var(--pc-space-lg);
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-lg);
+  box-shadow: var(--pc-shadow-sm);
+}
+.pc-card-gold {
+  padding: var(--pc-space-lg);
+  background: var(--pc-gradient-gold);
+  border: 1px solid var(--pc-border-gold);
+  border-radius: var(--pc-radius-lg);
+}
+
+/* ── 表单页骨架：左侧表单卡 + 右侧提示卡 ── */
+.pc-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--pc-space-lg);
+  align-items: start;
+}
+@media (max-width: 1000px) {
+  .pc-form-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// 表单卡：卡头（标题 + 状态徽标）/ 主体 / 底部操作条
+.pc-form-card {
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-lg);
+  overflow: hidden;
+}
+.pc-form-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pc-space-md);
+  min-height: 56px;
+  padding: var(--pc-space-sm) var(--pc-space-lg);
+  border-bottom: 1px solid var(--pc-border);
+  background: var(--pc-surface-2);
+}
+.pc-form-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--pc-font-md);
+  font-weight: 600;
+  color: var(--pc-text-bright);
+}
+.pc-form-card__title .t-icon {
+  color: var(--pc-gold);
+  font-size: 16px;
+}
+.pc-form-card__body {
+  padding: var(--pc-space-lg);
+}
+.pc-form-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pc-space-sm);
+  padding: var(--pc-space-md) var(--pc-space-lg);
+  border-top: 1px solid var(--pc-border);
+  background: var(--pc-surface-2);
+}
+.pc-form-card__actions .t-button {
+  min-width: 112px;
+}
+.pc-form-card__note {
+  margin: var(--pc-space-lg) 0 0;
+  font-size: var(--pc-font-xs);
+  color: var(--pc-text-dim);
+}
+
+// 卡头状态徽标
+.pc-form-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--pc-radius-full);
+  font-size: var(--pc-font-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pc-form-status--ok {
+  background: var(--pc-up-soft);
+  color: var(--pc-up);
+}
+.pc-form-status--warn {
+  background: var(--pc-gold-soft);
+  border-color: var(--pc-border-gold);
+  color: var(--pc-gold);
+}
+.pc-form-status--muted {
+  background: var(--pc-surface-4);
+  color: var(--pc-text-muted);
+}
+
+// TDesign 表单项内容默认是横向 flex；控件 + 辅助文案需要纵向排列时套一层
+.pc-field-stack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+// 字段辅助文案
+.pc-field-hint {
+  margin: 6px 0 0;
+  font-size: var(--pc-font-xs);
+  line-height: 1.6;
+  color: var(--pc-text-dim);
+}
+.pc-field-hint.is-error { color: var(--pc-down); }
+.pc-field-hint.is-ok { color: var(--pc-up); }
+
+// 验证码行（分段输入 + 获取验证码）
+.pc-code-row {
+  display: flex;
+  align-items: center;
+  gap: var(--pc-space-sm);
+  flex-wrap: wrap;
+}
+.pc-code-btn {
+  height: 44px;
+  padding: 0 var(--pc-space-md);
+  border: 1px solid var(--pc-border-gold);
+  border-radius: var(--pc-radius-md);
+  background: var(--pc-gold-soft);
+  color: var(--pc-gold);
+  font-size: var(--pc-font-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--pc-transition-fast), background var(--pc-transition-fast);
+}
+.pc-code-btn:hover:not(:disabled) { border-color: var(--pc-gold); }
+.pc-code-btn:disabled {
+  border-color: var(--pc-border);
+  background: var(--pc-surface-3);
+  color: var(--pc-text-dim);
+  cursor: not-allowed;
+}
+
+// 分段切换（设置/修改、验证方式）
+.pc-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--pc-surface-3);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-full);
+}
+.pc-seg__item {
+  padding: 6px var(--pc-space-md);
+  border: none;
+  border-radius: var(--pc-radius-full);
+  background: transparent;
+  color: var(--pc-text-muted);
+  font-size: var(--pc-font-sm);
+  cursor: pointer;
+  transition: background var(--pc-transition-fast), color var(--pc-transition-fast);
+}
+.pc-seg__item:hover:not(.is-active) { color: var(--pc-text); }
+.pc-seg__item.is-active {
+  background: var(--pc-gold-soft);
+  color: var(--pc-gold);
+  font-weight: 600;
+}
+
+// 卡内步骤指示（换绑等两步流程）
+.pc-steps {
+  display: flex;
+  align-items: center;
+  gap: var(--pc-space-sm);
+  margin-bottom: var(--pc-space-lg);
+}
+.pc-steps__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--pc-font-sm);
+  color: var(--pc-text-dim);
+}
+.pc-steps__no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-full);
+  background: var(--pc-surface-3);
+  font-size: var(--pc-font-xs);
+  font-weight: 600;
+}
+.pc-steps__item.is-active { color: var(--pc-text-bright); }
+.pc-steps__item.is-active .pc-steps__no {
+  border-color: var(--pc-gold);
+  background: var(--pc-gold-soft);
+  color: var(--pc-gold);
+}
+.pc-steps__item.is-done .pc-steps__no {
+  border-color: transparent;
+  background: var(--pc-up-soft);
+  color: var(--pc-up);
+}
+.pc-steps__line {
+  flex: 1;
+  height: 1px;
+  background: var(--pc-border);
+}
+
+// 校验清单
+.pc-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pc-check-list__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--pc-font-xs);
+  color: var(--pc-text-dim);
+}
+.pc-check-list__item.is-ok { color: var(--pc-up); }
+
+// 两列表单栅格
+.pc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--pc-space-md);
+}
+@media (max-width: 720px) {
+  .pc-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// 段落标题
+.pc-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--pc-space-sm);
+  font-size: var(--pc-font-md);
+  font-weight: 600;
+  color: var(--pc-text-bright);
+  margin-bottom: var(--pc-space-md);
+}
+.pc-section-title::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--pc-gold);
+}
+
+// 数据值（大数字展示）
+.pc-data-value {
+  font-size: var(--pc-font-2xl);
+  font-weight: 700;
+  color: var(--pc-text-bright);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.pc-data-label {
+  font-size: var(--pc-font-sm);
+  color: var(--pc-text-muted);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+// 涨跌色
+.pc-up { color: var(--pc-up); }
+.pc-down { color: var(--pc-down); }
+.pc-text-gold { color: var(--pc-gold); }
+
+// 标签
+.pc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--pc-radius-xs);
+  font-size: var(--pc-font-xs);
+  font-weight: 600;
+}
+.pc-tag-up { background: var(--pc-up-soft); color: var(--pc-up); }
+.pc-tag-down { background: var(--pc-down-soft); color: var(--pc-down); }
+.pc-tag-gold { background: var(--pc-gold-soft); color: var(--pc-gold); }
+
+// 空状态
+.pc-empty {
+  padding: var(--pc-space-2xl) var(--pc-space-lg);
+  text-align: center;
+  color: var(--pc-text-dim);
+  font-size: var(--pc-font-md);
+}
+.pc-empty__icon {
+  font-size: 40px;
+  color: var(--pc-text-dim);
+  margin-bottom: var(--pc-space-md);
+  opacity: 0.5;
+}
+
+// 全局滚动条
+.pc-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.pc-scroll::-webkit-scrollbar-track { background: transparent; }
+.pc-scroll::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--pc-border-strong);
+}
+.pc-scroll::-webkit-scrollbar-thumb:hover { background: var(--pc-text-dim); }
+
+// 全局 body
+body {
+  background: var(--pc-bg);
+  color: var(--pc-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 数字等宽
+.pc-tnum { font-variant-numeric: tabular-nums; }
+
+// 过渡动画
+.pc-fade-enter-active,
+.pc-fade-leave-active {
+  transition: opacity var(--pc-transition);
+}
+.pc-fade-enter-from,
+.pc-fade-leave-to {
+  opacity: 0;
+}

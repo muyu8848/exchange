@@ -1,0 +1,183 @@
+// 对部分样式进行重置
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  margin: 0;
+}
+
+pre {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+ul,
+dl,
+li,
+dd,
+dt {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+figure,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+// 链接
+.t-button-link,
+a {
+  color: var(--td-brand-color);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color @anim-duration-base @anim-time-fn-easing;
+
+  &:hover {
+    color: var(--td-brand-color-hover);
+  }
+
+  &:active {
+    color: var(--td-brand-color-active);
+  }
+
+  &--active {
+    color: var(--td-brand-color-active);
+  }
+
+  &:focus {
+    text-decoration: none;
+  }
+}
+
+.t-button-link {
+  margin-right: var(--td-comp-margin-xxl);
+
+  &:last-child {
+    margin-right: 0;
+  }
+}
+
+// ============================================================
+// TDesign 全局组件微调 — 适配暗色交易所主题
+// ============================================================
+
+// 表格暗色斑马纹
+.t-table {
+  --td-table-row-bg-color: var(--pc-surface);
+  --td-table-row-hover-bg-color: var(--pc-surface-hover);
+  background: transparent;
+}
+.t-table table {
+  background: transparent;
+}
+.t-table tbody tr {
+  background: var(--pc-surface) !important;
+  transition: background var(--pc-transition-fast);
+}
+.t-table tbody tr:nth-child(even) {
+  background: var(--pc-surface-2) !important;
+}
+.t-table tbody tr:hover {
+  background: var(--pc-surface-hover) !important;
+}
+.t-table th {
+  background: var(--pc-surface-3) !important;
+  border-bottom: 1px solid var(--pc-border-strong) !important;
+  font-size: var(--pc-font-sm);
+  font-weight: 600;
+  color: var(--pc-text-muted) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.t-table td {
+  border-bottom: 1px solid var(--pc-border-light) !important;
+  font-size: var(--pc-font-base);
+}
+
+// 输入框暗色适配
+.t-input {
+  background: var(--pc-surface-2);
+  border-color: var(--pc-border);
+}
+.t-input:hover {
+  border-color: var(--pc-border-strong);
+}
+.t-input.t-is-focused {
+  border-color: var(--pc-gold);
+  box-shadow: 0 0 0 2px rgba(var(--pc-gold-rgb), 0.08);
+}
+
+// 下拉选择暗色适配
+.t-select {
+  background: var(--pc-surface-2);
+}
+
+// 按钮 — 金色主按钮增强
+.t-button.t-button--theme-primary {
+  background: var(--pc-gold);
+  border-color: var(--pc-gold);
+  color: var(--pc-bg);
+  font-weight: 600;
+  transition: all var(--pc-transition);
+  &:hover {
+    background: var(--pc-gold-light);
+    border-color: var(--pc-gold-light);
+    box-shadow: var(--pc-shadow-gold);
+  }
+}
+
+// Dialog 暗色适配
+.t-dialog {
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border);
+  box-shadow: var(--pc-shadow-xl);
+}
+.t-dialog__header {
+  border-bottom: 1px solid var(--pc-border);
+}
+// 弹窗 body 自带 overflow: auto，内容里出现 100% 宽度的块时，系统缩放/亚像素取整
+// 会多出 1px 从而在底部渲染横向滚动条，这里直接禁掉横向滚动
+.t-dialog__body {
+  color: var(--pc-text);
+  overflow-x: hidden;
+}
+// 收益明细弹窗：表格较高时在 body 内滚动，避免弹窗超出视口
+.pc-interest-dialog .t-dialog__body {
+  max-height: 62vh;
+  overflow-y: auto;
+}
+
+// Tag 暗色适配
+.t-tag {
+  border-radius: var(--pc-radius-xs);
+}
+
+// Tabs 暗色适配
+.t-tabs__nav-item {
+  color: var(--pc-text-muted);
+}
+.t-tabs__nav-item.t-is-active {
+  color: var(--pc-gold);
+}
+
+// Loading
+.t-loading__gradient {
+  stroke: var(--pc-gold);
+}
+
+// Pagination
+.t-pagination {
+  color: var(--pc-text-muted);
+}

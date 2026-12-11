@@ -1,0 +1,98 @@
+@import './font-family.less';
+
+// ============================================================
+//  PC Layout — 简洁现代的交易所布局样式
+//  （已清除 admin starter 侧边栏模板残留）
+// ============================================================
+
+// 通用按钮间距（通栏/块级按钮是上下排列的，不需要右移）
+.t-button + .t-button:not(.t-size-full-width) {
+  margin-left: var(--td-comp-margin-s);
+}
+.t-pagination-mini .t-button + .t-button,
+.t-jumper .t-button + .t-button {
+  margin-left: 0;
+}
+
+// 链接
+.@{starter-prefix}-link {
+  color: var(--td-brand-color);
+  text-decoration: none;
+  margin-right: 24px;
+  cursor: pointer;
+  transition: color 0.2s cubic-bezier(0.38, 0, 0.24, 1);
+}
+
+// 工具类
+.container-base-margin-top {
+  margin-top: 16px;
+}
+
+// 分页暗色适配
+.t-pagination {
+  --td-pagination-bg-color: transparent;
+  --td-text-color-primary: var(--pc-text);
+  --td-text-color-secondary: var(--pc-text-muted);
+}
+.t-pagination .t-pagination__btn {
+  background: var(--pc-surface-2);
+  border-color: var(--pc-border);
+}
+.t-pagination .t-pagination__btn:hover {
+  border-color: var(--pc-border-gold);
+  color: var(--pc-gold);
+}
+
+// 弹出层暗色适配
+.t-popup__content {
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border);
+  box-shadow: var(--pc-shadow-lg);
+}
+
+// 下拉面板跟随主题底色（TDesign 默认 --td-bg-color-container，主题切换/展开瞬间会闪白）
+.t-select__dropdown .t-popup__content {
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border);
+}
+
+// 抽屉暗色适配
+.t-drawer__content {
+  background: var(--pc-surface);
+}
+
+// 下拉菜单暗色适配
+.t-select__list {
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border);
+  box-shadow: var(--pc-shadow-md);
+}
+.t-select__list .t-select-option:hover {
+  background: var(--pc-surface-hover);
+}
+.t-select__list .t-select-option.t-is-selected {
+  color: var(--pc-gold);
+  background: var(--pc-gold-soft);
+}
+
+// 消息提示暗色适配
+.t-message {
+  background: var(--pc-surface-3);
+  border: 1px solid var(--pc-border-strong);
+  box-shadow: var(--pc-shadow-md);
+  color: var(--pc-text);
+}
+
+// 下拉面板
+.t-dropdown__menu {
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border);
+  box-shadow: var(--pc-shadow-lg);
+}
+.t-dropdown__menu-item {
+  color: var(--pc-text-secondary);
+}
+.t-dropdown__menu-item:hover {
+  background: var(--pc-surface-hover);
+  color: var(--pc-gold);
+}
