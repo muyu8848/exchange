@@ -16,7 +16,7 @@
 
 ## Overview
 
-`exchange` is a **complete centralized cryptocurrency exchange system**, covering the user client (uni-app multi-platform H5), the operations admin panel (Vue 3 + Vite), and backend services (Spring Boot). It supports more than ten business domains including spot trading, C2C, flash contracts, perpetual contracts, wealth management, deposits & withdrawals, instant swap, referral rebates, membership & security, and platform operations, with full capabilities in order matching, interest accrual, risk control, and backend operations.
+`exchange` is a **complete centralized cryptocurrency exchange system**, covering the user client (uni-app multi-platform H5 / Mini Programs / App), the PC web terminal (Vue 3 + Vite trading desktop), the operations admin panel (Vue 3 + Vite), and backend services (Spring Boot). It supports more than ten business domains including spot trading, C2C, flash contracts, perpetual contracts, wealth management, deposits & withdrawals, instant swap, referral rebates, membership & security, and platform operations, with full capabilities in order matching, interest accrual, risk control, and backend operations.
 
 This repository presents part of the codebase. For the complete source code, deployment solutions, or custom development, please contact us via the section below.
 
@@ -27,12 +27,14 @@ This repository presents part of the codebase. For the complete source code, dep
 | Platform | URL | Account | Password |
 |---|---|---|---|
 | User H5 | [http://45.133.239.144:8082/#/subPages/auth/login](http://45.133.239.144:8082/#/subPages/auth/login) | 13100000000 | 123456 |
+| PC Web | [http://45.133.239.144:8084/login](http://45.133.239.144:8084/login) | 13100000000 | 123456 |
 | Admin Panel | [http://45.133.239.144:8083/login](http://45.133.239.144:8083/login) | admin | 123 |
 | Android App | [http://45.133.239.144:8082/android.apk](http://45.133.239.144:8082/android.apk) | 13100000000 | 123456 |
 
 ## Features
 
-- **Multi-Platform Coverage**: uni-app user client (H5 / Mini Programs / App) + Vue 3 operations admin panel.
+- **Multi-Platform Coverage**: uni-app user client (H5 / Mini Programs / App) + PC web trading terminal + Vue 3 operations admin panel.
+- **PC Trading Terminal**: desktop-grade layout with spot / perpetual contract order entry, K-line plus order book depth, assets & statements, and unified entries for C2C and wealth management.
 - **Spot Trading**: limit / market orders, plan orders, order book depth, and interactive K-line charts.
 - **C2C Trading**: trading hall, posting ads, buy/sell orders, appeals & chat, and merchant management.
 - **Flash Contracts**: opening/closing by term, odds configuration, automatic settlement and compensation tasks.
@@ -50,6 +52,7 @@ This repository presents part of the codebase. For the complete source code, dep
 | Layer | Technology | Description |
 |---|---|---|
 | Client | uni-app, Vue 3, Vite, Wot UI, UnoCSS, Pinia, Alova, vue-i18n, klinecharts | H5 / Mini Programs / App |
+| PC Web | Vue 3, TypeScript, Vite, TDesign Vue Next, Pinia, Axios, vue-router, ECharts, klinecharts | Desktop trading terminal |
 | Admin | Vue 3, TypeScript, Vite, TDesign Vue Next, Pinia, Axios, ECharts | Operations admin panel |
 | Backend Framework | Spring Boot 2.4.5, Java 8, Spring Data JPA, Hibernate | Layered monolithic architecture |
 | Security & Concurrency | Sa-Token, Redis, Redisson (distributed lock `@Lock`, Topic messaging) | Authentication / sessions / concurrency control |
@@ -75,6 +78,27 @@ This repository presents part of the codebase. For the complete source code, dep
     <td align="center"><img src="screenshot/6.jpg" width="180" alt="Wealth Management"></td>
     <td align="center"><img src="screenshot/7.jpg" width="180" alt="C2C Trading Hall"></td>
     <td align="center"><img src="screenshot/8.jpg" width="180" alt="My C2C Ads"></td>
+  </tr>
+</table>
+
+### PC Web
+
+<table>
+  <tr>
+    <td align="center"><img src="screenshot/pc/1.png" width="460" alt="PC Home"></td>
+    <td align="center"><img src="screenshot/pc/2.png" width="460" alt="PC Spot Trading"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshot/pc/3.png" width="460" alt="PC Perpetual Contracts"></td>
+    <td align="center"><img src="screenshot/pc/4.png" width="460" alt="PC Assets"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshot/pc/5.png" width="460" alt="PC Wealth Overview"></td>
+    <td align="center"><img src="screenshot/pc/6.png" width="460" alt="PC C2C Trading Hall"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshot/pc/7.png" width="460" alt="PC My Ads"></td>
+    <td align="center"><img src="screenshot/pc/8.png" width="460" alt="PC Statements"></td>
   </tr>
 </table>
 

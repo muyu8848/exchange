@@ -17,7 +17,7 @@
 
 ## 项目简介
 
-`exchange` 是一套**完整的中心化数字货币交易所系统**，覆盖用户端（uni-app 多端 H5）、运营管理后台（Vue3 + Vite）与后端服务（Spring Boot）。支持现货、C2C、秒合约、永续合约、理财、充提币、闪兑、返佣、会员与安全、平台运营等十余个业务域，具备完整的撮合、计息、风控与后台运营能力。
+`exchange` 是一套**完整的中心化数字货币交易所系统**，覆盖用户端（uni-app 多端 H5 / 小程序 / App）、PC 网页端（Vue3 + Vite 桌面交易终端）、运营管理后台（Vue3 + Vite）与后端服务（Spring Boot）。支持现货、C2C、秒合约、永续合约、理财、充提币、闪兑、返佣、会员与安全、平台运营等十余个业务域，具备完整的撮合、计息、风控与后台运营能力。
 
 本仓库展示部分代码，完整源码、部署方案及定制开发请通过文末「联系我们」获取。
 
@@ -28,12 +28,14 @@
 | 端 | 地址 | 账号 | 密码 |
 |---|---|---|---|
 | 用户端 H5 | [http://45.133.239.144:8082/#/subPages/auth/login](http://45.133.239.144:8082/#/subPages/auth/login) | 13100000000 | 123456 |
+| PC 网页端 | [http://45.133.239.144:8084/login](http://45.133.239.144:8084/login) | 13100000000 | 123456 |
 | 运营后台 | [http://45.133.239.144:8083/login](http://45.133.239.144:8083/login) | admin | 123 |
 | Android App | [http://45.133.239.144:8082/android.apk](http://45.133.239.144:8082/android.apk) | 13100000000 | 123456 |
 
 ## 功能特性
 
-- **多端覆盖**：uni-app 用户端（H5 / 小程序 / App）+ Vue3 运营管理后台。
+- **多端覆盖**：uni-app 用户端（H5 / 小程序 / App）+ PC 网页端交易终端 + Vue3 运营管理后台。
+- **PC 交易终端**：桌面端专业布局，现货 / 永续合约下单、K 线行情联动、盘口深度、资产与账单、C2C 与赚币一体化入口。
 - **现货交易**：限价 / 市价、计划委托、盘口深度、K 线联动。
 - **C2C 交易**：交易大厅、挂单广告、买卖订单、申诉与聊天、商家管理。
 - **秒合约**：按周期开仓/平仓、赔率配置、到期自动结算与补偿任务。
@@ -51,6 +53,7 @@
 | 层级 | 技术 | 说明 |
 |---|---|---|
 | 用户端 | uni-app、Vue 3、Vite、Wot UI、UnoCSS、Pinia、Alova、vue-i18n、klinecharts | H5 / 小程序 / App 多端 |
+| PC 端 | Vue 3、TypeScript、Vite、TDesign Vue Next、Pinia、Axios、vue-router、ECharts、klinecharts | 桌面端交易终端 |
 | 管理端 | Vue 3、TypeScript、Vite、TDesign Vue Next、Pinia、Axios、ECharts | 运营管理后台 |
 | 后端框架 | Spring Boot 2.4.5、Java 8、Spring Data JPA、Hibernate | 单体分层架构 |
 | 安全与并发 | Sa-Token、Redis、Redisson（分布式锁 @Lock、Topic 消息） | 登录鉴权 / 会话 / 并发控制 |
@@ -76,6 +79,27 @@
     <td align="center"><img src="screenshot/6.jpg" width="180" alt="理财"></td>
     <td align="center"><img src="screenshot/7.jpg" width="180" alt="C2C交易大厅"></td>
     <td align="center"><img src="screenshot/8.jpg" width="180" alt="C2C我的广告"></td>
+  </tr>
+</table>
+
+### PC 端
+
+<table>
+  <tr>
+    <td align="center"><img src="screenshot/pc/1.png" width="460" alt="PC 首页"></td>
+    <td align="center"><img src="screenshot/pc/2.png" width="460" alt="PC 现货交易"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshot/pc/3.png" width="460" alt="PC 永续合约"></td>
+    <td align="center"><img src="screenshot/pc/4.png" width="460" alt="PC 资产"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshot/pc/5.png" width="460" alt="PC 赚币概览"></td>
+    <td align="center"><img src="screenshot/pc/6.png" width="460" alt="PC C2C 交易大厅"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshot/pc/7.png" width="460" alt="PC 我的广告"></td>
+    <td align="center"><img src="screenshot/pc/8.png" width="460" alt="PC 账单记录"></td>
   </tr>
 </table>
 
