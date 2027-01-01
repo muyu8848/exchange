@@ -26,10 +26,10 @@ This repository presents part of the codebase. For the complete source code, dep
 
 | Platform | URL | Account | Password |
 |---|---|---|---|
-| User H5 | [http://45.133.239.144:8082/#/subPages/auth/login](http://45.133.239.144:8082/#/subPages/auth/login) | 13100000000 | 123456 |
-| PC Web | [http://45.133.239.144:8084/login](http://45.133.239.144:8084/login) | 13100000000 | 123456 |
-| Admin Panel | [http://45.133.239.144:8083/login](http://45.133.239.144:8083/login) | admin | 123 |
-| Android App | [http://45.133.239.144:8082/android.apk](http://45.133.239.144:8082/android.apk) | 13100000000 | 123456 |
+| User H5 | [http://45.133.239.220:8082/#/subPages/auth/login](http://45.133.239.220:8082/#/subPages/auth/login) | 13100000000 | 123456 |
+| PC Web | [http://45.133.239.220:8084/login](http://45.133.239.220:8084/login) | 13100000000 | 123456 |
+| Admin Panel | [http://45.133.239.220:8083/login](http://45.133.239.220:8083/login) | admin | 123 |
+| Android App | [http://45.133.239.220:8082/android.apk](http://45.133.239.220:8082/android.apk) | 13100000000 | 123456 |
 
 ## Features
 
